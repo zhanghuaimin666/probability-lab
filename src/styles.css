@@ -335,6 +335,169 @@ html, body {
 
 .chart-tooltip .tt-muted { color: var(--ink-2); }
 
+/* 反直觉专区 */
+.intuition-hub { display: flex; flex-direction: column; gap: 16px; }
+
+.score-banner {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px 22px;
+}
+
+.score-label { color: var(--ink-2); font-size: 12px; }
+
+.score-value {
+  font-size: 32px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.score-banner p { margin: 0; color: var(--ink-2); font-size: 13px; }
+
+.puzzle-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.puzzle-card {
+  appearance: none;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.puzzle-card:hover { border-color: var(--accent); }
+
+.puzzle-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.puzzle-card h3 { margin: 0; font-size: 15px; font-weight: 600; }
+
+.puzzle-card p { margin: 6px 0 0; color: var(--ink-2); font-size: 13px; }
+
+.puzzle-status {
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 2px 10px;
+  white-space: nowrap;
+}
+
+.puzzle-status.todo { color: var(--ink-3); border: 1px solid var(--border); }
+.puzzle-status.ok { color: #67d48b; border: 1px solid #2c5a3c; }
+.puzzle-status.bad { color: var(--red); border: 1px solid #5a2c2c; }
+
+/* 题目外壳 */
+.puzzle-shell { display: flex; flex-direction: column; gap: 14px; }
+
+.puzzle-head { display: flex; align-items: center; gap: 14px; }
+
+.puzzle-head h2 { margin: 0; font-size: 17px; font-weight: 600; }
+
+.back-btn { flex: none; width: auto; padding: 7px 14px; font-weight: 500; }
+
+.stepper { display: flex; gap: 8px; }
+
+.step {
+  flex: 1;
+  appearance: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--ink-3);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 9px 0;
+  cursor: pointer;
+}
+
+.step.active { color: var(--ink); border-color: var(--accent); background: rgba(57, 135, 229, 0.1); }
+.step.locked { cursor: not-allowed; opacity: 0.5; }
+.step:not(.locked):not(.active):hover { color: var(--ink-2); }
+
+.puzzle-question { color: var(--ink); font-size: 14px; max-width: 640px; }
+.puzzle-question p { margin: 8px 0; }
+
+.guess-options { display: flex; flex-direction: column; gap: 8px; max-width: 420px; margin: 16px 0 4px; }
+
+.guess-option {
+  appearance: none;
+  text-align: left;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--ink);
+  font: inherit;
+  padding: 11px 16px;
+  cursor: pointer;
+}
+
+.guess-option:hover { border-color: var(--ink-3); }
+
+.guess-option.sel {
+  border-color: var(--accent);
+  background: rgba(57, 135, 229, 0.12);
+  font-weight: 600;
+}
+
+.guess-slider { max-width: 420px; margin-top: 16px; }
+
+.guess-submit { max-width: 220px; }
+
+.phase-banner {
+  background: rgba(57, 135, 229, 0.08);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--ink-2);
+  font-size: 13px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+}
+
+.verdict-badge {
+  display: inline-block;
+  font-size: 15px;
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 10px 18px;
+  margin-bottom: 14px;
+}
+
+.verdict-badge.ok { color: #67d48b; background: rgba(103, 212, 139, 0.1); border: 1px solid #2c5a3c; }
+.verdict-badge.bad { color: var(--red); background: rgba(230, 103, 103, 0.08); border: 1px solid #5a2c2c; }
+
+.verdict-grid { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+
+.verdict-row {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 12px;
+  background: var(--surface-2);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13px;
+}
+
+.verdict-row span { color: var(--ink-2); }
+.verdict-row b { font-variant-numeric: tabular-nums; }
+
 /* 分布图鉴 */
 .gallery {
   display: grid;

@@ -4,12 +4,14 @@ import CentralLimit from './experiments/CentralLimit.jsx'
 import RandomWalk from './experiments/RandomWalk.jsx'
 import ClassicProblems from './experiments/ClassicProblems.jsx'
 import DistributionGallery from './experiments/DistributionGallery.jsx'
+import IntuitionZone from './experiments/IntuitionZone.jsx'
 
 const EXPERIMENTS = [
   { id: 'pi', name: '蒙特卡洛估算 π', component: MonteCarloPi },
   { id: 'walk', name: '随机游走', component: RandomWalk },
   { id: 'clt', name: '中心极限定理', component: CentralLimit },
   { id: 'classic', name: '经典问题', component: ClassicProblems },
+  { id: 'intuition', name: '反直觉专区', component: IntuitionZone },
   { id: 'dists', name: '分布图鉴', component: DistributionGallery },
 ]
 
