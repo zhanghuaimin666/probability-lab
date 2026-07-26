@@ -1,0 +1,602 @@
+:root {
+  --bg: #0b1220;
+  --surface: #111a2e;
+  --surface-2: #0e1626;
+  --border: #223052;
+  --ink: #e6ecf7;
+  --ink-2: #9aa8c0;
+  --ink-3: #64748b;
+  --blue: #3987e5;
+  --red: #e66767;
+  --accent: #60a5fa;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+#root { min-height: 100vh; }
+
+.app {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 20px 24px 48px;
+}
+
+.app-header h1 {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+
+.app-header p {
+  margin: 0 0 16px;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+/* 标签页 */
+.tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 20px;
+}
+
+.tab {
+  appearance: none;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--ink-2);
+  font-size: 14px;
+  font-family: inherit;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+.tab:hover { color: var(--ink); }
+
+.tab.active {
+  color: var(--ink);
+  font-weight: 600;
+  border-bottom-color: var(--accent);
+}
+
+.placeholder {
+  padding: 60px 0;
+  text-align: center;
+  color: var(--ink-3);
+}
+
+/* 实验布局:左控制面板,右可视化,底部通栏图表 */
+.experiment {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.panel h2 {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+  margin: 0 0 12px;
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
+.control { margin-bottom: 16px; }
+
+.control label {
+  display: flex;
+  justify-content: space-between;
+  color: var(--ink-2);
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.control label b {
+  color: var(--ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.control input[type='range'] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.control input[type='number'] {
+  width: 100%;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--ink);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  padding: 6px 10px;
+}
+
+.control input[type='number']:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.hint { color: var(--ink-3); font-size: 12px; margin-top: 4px; }
+
+.buttons { display: flex; gap: 8px; margin-top: 20px; }
+
+.btn {
+  flex: 1;
+  appearance: none;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  padding: 9px 0;
+  cursor: pointer;
+}
+
+.btn:hover { border-color: var(--ink-3); }
+
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #08101f;
+}
+
+.btn.primary:hover { filter: brightness(1.08); }
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: none;
+}
+
+/* 分布选择按钮 */
+.dist-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.dist-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 12px;
+  padding: 8px 4px;
+  cursor: pointer;
+}
+
+.dist-btn:hover { color: var(--ink); border-color: var(--ink-3); }
+
+.dist-btn.active {
+  color: var(--ink);
+  font-weight: 600;
+  border-color: var(--accent);
+  background: rgba(57, 135, 229, 0.12);
+}
+
+/* 双图并排 */
+.charts-row {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.chart-box h3 {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
+  margin: 0 0 8px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 图例 */
+.legend {
+  display: flex;
+  gap: 16px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+
+.swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+/* 可视化区 */
+.viz {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.viz canvas { border-radius: 6px; }
+
+.progress-track {
+  width: 100%;
+  max-width: 480px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.15s linear;
+}
+
+/* 统计结果区 */
+.stats {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.stat-tile {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 16px;
+}
+
+.stat-tile .stat-label {
+  color: var(--ink-2);
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.stat-tile .stat-value {
+  font-size: 22px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-tile .stat-sub {
+  color: var(--ink-3);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 收敛曲线 */
+.chart-card {
+  grid-column: 1 / -1;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.chart-card h2 {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+  margin: 0 0 10px;
+}
+
+.chart-wrap { position: relative; }
+
+.chart-wrap canvas { display: block; width: 100%; }
+
+.chart-tooltip {
+  position: absolute;
+  pointer-events: none;
+  background: #060b16;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 12px;
+  color: var(--ink);
+  white-space: nowrap;
+  transform: translate(-50%, -100%);
+  font-variant-numeric: tabular-nums;
+  z-index: 5;
+}
+
+.chart-tooltip .tt-muted { color: var(--ink-2); }
+
+/* 分布图鉴 */
+.gallery {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.dist-list h2 {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-3);
+  margin: 12px 0 6px;
+}
+
+.dist-list h2:first-child { margin-top: 0; }
+
+.dist-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+  appearance: none;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  padding: 7px 10px;
+  cursor: pointer;
+}
+
+.dist-item:hover { color: var(--ink); background: var(--surface-2); }
+
+.dist-item.active {
+  color: var(--ink);
+  font-weight: 600;
+  background: rgba(57, 135, 229, 0.12);
+  border-color: var(--accent);
+}
+
+.dist-item-short {
+  font-size: 11px;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.gallery-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.gallery-header h2 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 6px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.gallery-header .classic-desc { margin-bottom: 0; }
+
+.badge {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  padding: 1px 10px;
+}
+
+.slider-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 4px 24px;
+}
+
+.slider-grid .control { margin-bottom: 8px; }
+
+.gallery-stats { grid-template-columns: repeat(3, 1fr); }
+
+@media (max-width: 860px) {
+  .gallery { grid-template-columns: 1fr; }
+  .gallery-stats { grid-template-columns: 1fr; }
+}
+
+/* 数学原理折叠卡片 */
+.math-card {
+  grid-column: 1 / -1;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.math-toggle {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  appearance: none;
+  background: none;
+  border: none;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 12px 16px;
+  cursor: pointer;
+}
+
+.math-toggle:hover { color: var(--ink); }
+
+.math-body {
+  padding: 0 16px 16px;
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.math-body p { margin: 6px 0; }
+
+.math-body .katex { color: var(--ink); }
+
+.tex-block {
+  display: block;
+  margin: 10px 0;
+  text-align: center;
+  overflow-x: auto;
+}
+
+.classic-card .math-card { margin-top: 14px; }
+
+/* 参数预设 */
+.preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--ink-2);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.chip:hover { color: var(--ink); border-color: var(--accent); }
+
+/* 经典问题:三张卡片纵向排列 */
+.classic-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.classic-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px 20px;
+}
+
+.classic-card h2 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+
+.classic-desc {
+  color: var(--ink-2);
+  font-size: 13px;
+  margin: 0 0 14px;
+}
+
+.classic-grid {
+  display: grid;
+  grid-template-columns: minmax(240px, 300px) 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.classic-viz {
+  display: flex;
+  justify-content: center;
+}
+
+.classic-viz canvas { border-radius: 6px; max-width: 100%; }
+
+.mini-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.mini-stat span {
+  display: block;
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+.mini-stat b {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 三门问题的门 */
+.doors {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.door {
+  width: 72px;
+  height: 96px;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.door:hover:not(:disabled) { border-color: var(--accent); }
+
+.door:disabled { cursor: default; }
+
+.door.sel { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(57, 135, 229, 0.25); }
+
+.door.open { background: #0a1120; color: var(--ink-2); }
+
+.door.car { border-color: #d95926; color: var(--ink); }
+
+.monty-msg {
+  color: var(--ink-2);
+  font-size: 13px;
+  min-height: 40px;
+  margin-bottom: 4px;
+}
+
+@media (max-width: 860px) {
+  .classic-grid { grid-template-columns: 1fr; }
+
+  .experiment { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+}
