@@ -258,6 +258,215 @@ export function MontySim({ onStats }) {
   )
 }
 
+/* ---------------- 辛普森悖论模拟 ---------------- */
+
+const SP_W = 560
+const SP_H = 300
+const SP_PAD = { l: 40, r: 10, t: 26, b: 46 }
+// 各学院录取率固定:甲两个学院都更高
+export const SIMPSON_RATES = {
+  A: { sci: 0.85, art: 0.35 },
+  B: { sci: 0.82, art: 0.3 },
+}
+const SP_TOTAL = 1000
+
+export function SimpsonSim({ onStats }) {
+  const canvasRef = useRef(null)
+  const ctxRef = useRef(null)
+  const [wA, setWA] = useState(10) // 甲:申请理学院的占比 %
+  const [wB, setWB] = useState(90) // 乙:申请理学院的占比 %
+
+  const overallA = (wA / 100) * SIMPSON_RATES.A.sci + (1 - wA / 100) * SIMPSON_RATES.A.art
+  const overallB = (wB / 100) * SIMPSON_RATES.B.sci + (1 - wB / 100) * SIMPSON_RATES.B.art
+
+  useEffect(() => {
+    onStats?.({ wA, wB, overallA, overallB })
+  }, [wA, wB, overallA, overallB, onStats])
+
+  const draw = useCallback(() => {
+    const ctx = ctxRef.current
+    if (!ctx) return
+    const w = SP_W
+    const h = SP_H
+    const plotH = h - SP_PAD.t - SP_PAD.b
+    const Y = (v) => SP_PAD.t + (1 - v) * plotH
+    const baseY = h - SP_PAD.b
+
+    ctx.fillStyle = C.surface
+    ctx.fillRect(0, 0, w, h)
+    ctx.font = FONT
+
+    // y 网格 0 / 50% / 100%
+    for (const v of [0, 0.5, 1]) {
+      ctx.strokeStyle = C.grid
+      ctx.lineWidth = 1
+      ctx.beginPath()
+      ctx.moveTo(SP_PAD.l, Y(v))
+      ctx.lineTo(w - SP_PAD.r, Y(v))
+      ctx.stroke()
+      ctx.fillStyle = C.tick
+      ctx.textAlign = 'right'
+      ctx.textBaseline = 'middle'
+      ctx.fillText(`${v * 100}%`, SP_PAD.l - 6, Y(v))
+    }
+
+    // 三个区:理学院 / 文学院(柱宽 ∝ 申请人数)、整体(定宽,实时加权)
+    const zones = [
+      {
+        title: '理学院',
+        x0: 56,
+        bars: [
+          { rate: SIMPSON_RATES.A.sci, share: wA / 100, color: C.hit, name: '甲' },
+          { rate: SIMPSON_RATES.B.sci, share: wB / 100, color: C.theory, name: '乙' },
+        ],
+      },
+      {
+        title: '文学院',
+        x0: 240,
+        bars: [
+          { rate: SIMPSON_RATES.A.art, share: 1 - wA / 100, color: C.hit, name: '甲' },
+          { rate: SIMPSON_RATES.B.art, share: 1 - wB / 100, color: C.theory, name: '乙' },
+        ],
+      },
+      {
+        title: '整体(加权平均)',
+        x0: 428,
+        bars: [
+          { rate: overallA, share: null, color: C.hit, name: '甲' },
+          { rate: overallB, share: null, color: C.theory, name: '乙' },
+        ],
+      },
+    ]
+
+    for (const zone of zones) {
+      let x = zone.x0
+      for (const bar of zone.bars) {
+        const bw = bar.share === null ? 42 : 10 + bar.share * 62
+        const y = Y(bar.rate)
+        ctx.fillStyle = bar.color
+        ctx.fillRect(x, y, bw, baseY - y)
+        // 柱顶:录取率
+        ctx.fillStyle = C.ink
+        ctx.textAlign = 'center'
+        ctx.textBaseline = 'bottom'
+        ctx.fillText(`${(bar.rate * 100).toFixed(1)}%`, x + bw / 2, y - 3)
+        // 柱底:人数(仅分科区)
+        if (bar.share !== null) {
+          ctx.fillStyle = C.tick
+          ctx.textBaseline = 'top'
+          ctx.fillText(`${Math.round(bar.share * SP_TOTAL)}人`, x + bw / 2, baseY + 6)
+        }
+        x += bw + 12
+      }
+      ctx.fillStyle = C.tick
+      ctx.textAlign = 'center'
+      ctx.textBaseline = 'top'
+      ctx.fillText(zone.title, (zone.x0 + x - 12) / 2, baseY + 20)
+    }
+
+    // 区隔线
+    for (const sx of [222, 410]) {
+      ctx.strokeStyle = C.grid
+      ctx.beginPath()
+      ctx.moveTo(sx, SP_PAD.t)
+      ctx.lineTo(sx, baseY)
+      ctx.stroke()
+    }
+  }, [wA, wB, overallA, overallB])
+
+  useEffect(() => {
+    ctxRef.current = setupCanvas(canvasRef.current, SP_W, SP_H)
+    draw()
+  }, [draw])
+
+  useEffect(() => {
+    draw()
+  }, [draw, wA, wB])
+
+  const flipped = overallA > overallB
+
+  return (
+    <div className="classic-grid">
+      <div>
+        <div className="control">
+          <label>
+            甲大学:申请理学院占比 <b>{wA}%</b>
+          </label>
+          <input
+            type="range"
+            min={0}
+            max={100}
+            step={1}
+            value={wA}
+            onChange={(e) => setWA(Number(e.target.value))}
+          />
+          <div className="hint">其余 {100 - wA}% 申请文学院(共 1,000 人)</div>
+        </div>
+        <div className="control">
+          <label>
+            乙大学:申请理学院占比 <b>{wB}%</b>
+          </label>
+          <input
+            type="range"
+            min={0}
+            max={100}
+            step={1}
+            value={wB}
+            onChange={(e) => setWB(Number(e.target.value))}
+          />
+          <div className="hint">其余 {100 - wB}% 申请文学院(共 1,000 人)</div>
+        </div>
+        <div className="control">
+          <label>试试这些分布</label>
+          <div className="preset-row">
+            <button className="chip" onClick={() => { setWA(10); setWB(90) }}>
+              经典 10 / 90
+            </button>
+            <button className="chip" onClick={() => { setWA(50); setWB(50) }}>
+              两校同分布 50 / 50
+            </button>
+            <button className="chip" onClick={() => { setWA(90); setWB(10) }}>
+              交换 90 / 10
+            </button>
+          </div>
+        </div>
+
+        <div className="legend">
+          <span>
+            <i className="swatch" style={{ background: C.hit }} /> 甲大学
+          </span>
+          <span>
+            <i className="swatch" style={{ background: C.theory }} /> 乙大学
+          </span>
+        </div>
+
+        <div className="mini-stats">
+          <div className="mini-stat">
+            <span>甲整体录取率</span>
+            <b>{(overallA * 100).toFixed(1)}%</b>
+          </div>
+          <div className="mini-stat">
+            <span>乙整体录取率</span>
+            <b>{(overallB * 100).toFixed(1)}%</b>
+          </div>
+          <div className="mini-stat">
+            <span>整体胜者</span>
+            <b style={{ color: flipped ? '#67d48b' : undefined }}>
+              {flipped ? '甲(分科与整体一致)' : '乙(甲分科全胜却整体落败)'}
+            </b>
+          </div>
+        </div>
+      </div>
+      <div className="classic-viz">
+        <canvas
+          ref={canvasRef}
+          aria-label="辛普森悖论:分学院录取率(柱宽为申请人数)与整体加权录取率对比"
+        />
+      </div>
+    </div>
+  )
+}
+
 /* ---------------- 生日悖论模拟 ---------------- */
 
 const BD_W = 520

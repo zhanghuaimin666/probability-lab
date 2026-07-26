@@ -1,5 +1,5 @@
 import { Tex } from '../components/MathCard.jsx'
-import { MontySim, BirthdaySim, birthdayTheory } from './sims.jsx'
+import { MontySim, BirthdaySim, birthdayTheory, SimpsonSim, SIMPSON_RATES } from './sims.jsx'
 
 const pct = (w, t) => (t > 0 ? `${((w / t) * 100).toFixed(1)}%` : '—')
 
@@ -119,6 +119,101 @@ export const PUZZLES = [
           <strong>任意两人</strong>配对 —— 23 人有 <Tex tex="\binom{23}{2} = 253" />{' '}
           对组合,每一对都是一次"碰撞机会"。代入 n = 23 得{' '}
           <Tex tex="P \approx 0.507" />;n = 50 时已达 0.970,n = 70 时 0.9992。
+        </p>
+      </>
+    ),
+  },
+  {
+    id: 'simpson',
+    title: '辛普森悖论',
+    tagline: '每个学院都是甲赢,合并后甲却输了?',
+    question: (
+      <>
+        <p>
+          甲、乙两所大学各收到 <strong>1,000 份申请</strong>,分理学院和文学院录取。
+          分学院的录取率与申请人数如下:
+        </p>
+        <table className="data-table">
+          <thead>
+            <tr>
+              <th>学院</th>
+              <th>甲大学</th>
+              <th>乙大学</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>理学院</td>
+              <td>85%(100 人申请)</td>
+              <td>82%(900 人申请)</td>
+            </tr>
+            <tr>
+              <td>文学院</td>
+              <td>35%(900 人申请)</td>
+              <td>30%(100 人申请)</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          注意:<strong>两个学院的录取率都是甲更高</strong>。那么把两个学院合并起来看,哪所大学的
+          <strong>整体录取率</strong>更高?
+        </p>
+      </>
+    ),
+    guess: {
+      type: 'choice',
+      options: [
+        { id: 'A', label: '甲更高 —— 每个学院都是甲赢,合并当然还是甲赢' },
+        { id: 'B', label: '乙更高' },
+        { id: 'tie', label: '基本一样' },
+      ],
+      correct: 'B',
+    },
+    Sim: SimpsonSim,
+    simHint: '柱子宽度就是申请人数。拖动两校的申请分布,找找"甲何时反超"、"何时必输"。',
+    revealRows: ({ record, stats }) => [
+      {
+        label: '你的直觉',
+        value: { A: '甲更高', B: '乙更高', tie: '基本一样' }[record.guess] ?? '—',
+      },
+      {
+        label: '分学院数据',
+        value: '理学院 甲 85% > 乙 82%,文学院 甲 35% > 乙 30% —— 甲分科全胜',
+      },
+      {
+        label: '整体(题目分布)',
+        value: '甲 = 40.0%,乙 = 76.8% —— 乙大幅反超',
+      },
+      {
+        label: '你在模拟里的最后状态',
+        value: stats
+          ? `甲 ${(stats.overallA * 100).toFixed(1)}% vs 乙 ${(stats.overallB * 100).toFixed(
+              1,
+            )}%(甲理科占比 ${stats.wA}%,乙 ${stats.wB}%)`
+          : '还没动过滑块',
+      },
+    ],
+    analysis: (
+      <>
+        <p>整体录取率不是两个分科率的简单平均,而是按申请人数的加权平均:</p>
+        <Tex block tex="r_{\text{整体}} = w \cdot r_{\text{理}} + (1-w) \cdot r_{\text{文}}, \qquad w = \text{理学院申请占比}" />
+        <p>代入题目的分布(甲 w = 0.1,乙 w = 0.9):</p>
+        <Tex
+          block
+          tex={`r_A = 0.1 \\times ${SIMPSON_RATES.A.sci} + 0.9 \\times ${SIMPSON_RATES.A.art} = 0.40, \\qquad r_B = 0.9 \\times ${SIMPSON_RATES.B.sci} + 0.1 \\times ${SIMPSON_RATES.B.art} = 0.768`}
+        />
+        <p>分组全胜不能保证合并获胜,因为两边用的权重不同:</p>
+        <Tex
+          block
+          tex="r_g^{A} > r_g^{B}\ \ \forall g \quad \not\Rightarrow \quad \sum_g w_g^{A} r_g^{A} > \sum_g w_g^{B} r_g^{B} \quad (w^{A} \ne w^{B})"
+        />
+        <p>
+          这里的<strong>混杂变量</strong>是"学院难度":文学院整体难录取,而甲的申请者 90%
+          涌向了文学院 —— 甲输在"选了难的赛道",不是输在"实力"。模拟里你应该已经看到:一旦两校申请分布相同(w
+          相同),加权平均保序,反转就不可能发生。这正是 1973 年伯克利录取性别偏见案的结构:分系看女性录取率不低,合并看却"歧视"—— 因为女性更多申请了竞争激烈的系。
+        </p>
+        <p>
+          教训:比较两组的合并比率前,先问一句 —— <strong>两组的分组构成一样吗?</strong>
         </p>
       </>
     ),

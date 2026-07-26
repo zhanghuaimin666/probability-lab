@@ -435,6 +435,22 @@ html, body {
 .puzzle-question { color: var(--ink); font-size: 14px; max-width: 640px; }
 .puzzle-question p { margin: 8px 0; }
 
+.data-table {
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.data-table th,
+.data-table td {
+  border: 1px solid var(--border);
+  padding: 8px 16px;
+  text-align: left;
+}
+
+.data-table th { color: var(--ink-2); font-weight: 600; background: var(--surface-2); }
+
 .guess-options { display: flex; flex-direction: column; gap: 8px; max-width: 420px; margin: 16px 0 4px; }
 
 .guess-option {
